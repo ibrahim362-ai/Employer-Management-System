@@ -1,0 +1,69 @@
+{
+  "name": "employer-management-system",
+  "version": "1.0.0",
+  "description": "Professional Employer/HR Management System - Offline First",
+  "main": "dist/electron/main.js",
+  "homepage": "./",
+  "scripts": {
+    "dev": "tsc --watch",
+    "build": "tsc && tsc -p tsconfig.electron.json && copy index.html dist\\index.html && copy style.css dist\\style.css",
+    "start": "python -m http.server 8000",
+    "electron-dev": "npm run build && electron .",
+    "electron-build": "npm run build && electron-builder",
+    "electron-build-win": "npm run build && electron-builder --win",
+    "electron-build-portable": "npm run build && electron-builder --win --portable"
+  },
+  "keywords": [
+    "HR",
+    "Employee Management",
+    "Offline First",
+    "TypeScript",
+    "Electron",
+    "Desktop"
+  ],
+  "author": "Ibrahim Kamil",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "file-saver": "^2.0.5",
+    "xlsx": "^0.18.5"
+  },
+  "build": {
+    "appId": "com.nexushr.ems",
+    "productName": "NexusHR - Employer Management System",
+    "directories": {
+      "buildResources": "assets",
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "index.html",
+      "style.css",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "sign": null
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "NexusHR"
+    }
+  }
+}

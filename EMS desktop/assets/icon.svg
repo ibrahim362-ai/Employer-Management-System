@@ -1,0 +1,51 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="256" height="256" fill="#1e40af" rx="32"/>
+  
+  <!-- Gradient overlay -->
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" fill="url(#grad1)" rx="32"/>
+  
+  <!-- People/Organization icon -->
+  <!-- Person 1 (left) -->
+  <circle cx="70" cy="60" r="18" fill="#ffffff"/>
+  <path d="M 50 95 Q 50 85 60 85 L 80 85 Q 90 85 90 95 L 90 120 Q 90 130 80 130 L 60 130 Q 50 130 50 120 Z" fill="#ffffff"/>
+  
+  <!-- Person 2 (center) -->
+  <circle cx="128" cy="50" r="20" fill="#fbbf24"/>
+  <path d="M 105 90 Q 105 78 118 78 L 138 78 Q 151 78 151 90 L 151 125 Q 151 138 138 138 L 118 138 Q 105 138 105 125 Z" fill="#fbbf24"/>
+  
+  <!-- Person 3 (right) -->
+  <circle cx="186" cy="60" r="18" fill="#ffffff"/>
+  <path d="M 166 95 Q 166 85 176 85 L 196 85 Q 206 85 206 95 L 206 120 Q 206 130 196 130 L 176 130 Q 166 130 166 120 Z" fill="#ffffff"/>
+  
+  <!-- Organization/Building elements -->
+  <!-- Horizontal line connecting people -->
+  <line x1="50" y1="155" x2="206" y2="155" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Vertical lines (organization structure) -->
+  <line x1="70" y1="155" x2="70" y2="180" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+  <line x1="128" y1="155" x2="128" y2="180" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+  <line x1="186" y1="155" x2="186" y2="180" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Bottom horizontal line -->
+  <line x1="50" y1="180" x2="206" y2="180" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Additional team members at bottom -->
+  <!-- Person 4 -->
+  <circle cx="90" cy="210" r="12" fill="#ffffff"/>
+  <path d="M 80 235 Q 80 228 85 228 L 95 228 Q 100 228 100 235 Z" fill="#ffffff"/>
+  
+  <!-- Person 5 -->
+  <circle cx="128" cy="210" r="12" fill="#fbbf24"/>
+  <path d="M 118 235 Q 118 228 123 228 L 133 228 Q 138 228 138 235 Z" fill="#fbbf24"/>
+  
+  <!-- Person 6 -->
+  <circle cx="166" cy="210" r="12" fill="#ffffff"/>
+  <path d="M 156 235 Q 156 228 161 228 L 171 228 Q 176 228 176 235 Z" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,399 @@
+#:kivy 2.0
+
+<LoginScreen>:
+    FloatLayout:
+        canvas.before:
+            Color:
+                rgba: 0.1, 0.5, 0.8, 1
+            Rectangle:
+                size: self.size
+                pos: self.pos
+        
+        MDCard:
+            size_hint: 0.8, 0.6
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+            padding: dp(20)
+            spacing: dp(15)
+            orientation: 'vertical'
+            elevation: 10
+            radius: [dp(20)]
+            
+            MDLabel:
+                text: 'Employer Management System'
+                font_style: 'H4'
+                halign: 'center'
+                size_hint_y: None
+                height: dp(50)
+            
+            MDLabel:
+                text: 'Login'
+                font_style: 'H6'
+                halign: 'center'
+                size_hint_y: None
+                height: dp(30)
+            
+            MDTextField:
+                id: username
+                hint_text: 'Username'
+                mode: 'rectangle'
+                size_hint_x: 1
+                size_hint_y: None
+                height: dp(50)
+            
+            MDTextField:
+                id: password
+                hint_text: 'Password'
+                password: True
+                mode: 'rectangle'
+                size_hint_x: 1
+                size_hint_y: None
+                height: dp(50)
+            
+            MDButton:
+                text: 'Login'
+                size_hint_x: 1
+                size_hint_y: None
+                height: dp(50)
+                on_release: root.do_login()
+
+<DashboardScreen>:
+    FloatLayout:
+        MDTopAppBar:
+            title: 'Dashboard'
+            elevation: 4
+            pos_hint: {'top': 1}
+            left_action_items: [['menu', lambda x: None]]
+        
+        ScrollView:
+            pos_hint: {'x': 0, 'top': 0.95}
+            size_hint: 1, 0.95
+            
+            GridLayout:
+                cols: 1
+                spacing: dp(10)
+                padding: dp(10)
+                size_hint_y: None
+                height: self.minimum_height
+                
+                MDCard:
+                    size_hint_y: None
+                    height: dp(120)
+                    padding: dp(15)
+                    spacing: dp(10)
+                    orientation: 'horizontal'
+                    elevation: 2
+                    
+                    MDCard:
+                        size_hint: 0.33, 1
+                        padding: dp(10)
+                        orientation: 'vertical'
+                        elevation: 1
+                        
+                        MDLabel:
+                            text: 'Total Employees'
+                            font_style: 'Body2'
+                            halign: 'center'
+                        
+                        MDLabel:
+                            id: total_employees
+                            text: '0'
+                            font_style: 'H4'
+                            halign: 'center'
+                    
+                    MDCard:
+                        size_hint: 0.33, 1
+                        padding: dp(10)
+                        orientation: 'vertical'
+                        elevation: 1
+                        
+                        MDLabel:
+                            text: 'Departments'
+                            font_style: 'Body2'
+                            halign: 'center'
+                        
+                        MDLabel:
+                            id: total_departments
+                            text: '0'
+                            font_style: 'H4'
+                            halign: 'center'
+                    
+                    MDCard:
+                        size_hint: 0.33, 1
+                        padding: dp(10)
+                        orientation: 'vertical'
+                        elevation: 1
+                        
+                        MDLabel:
+                            text: 'Recent Hires'
+                            font_style: 'Body2'
+                            halign: 'center'
+                        
+                        MDLabel:
+                            id: recent_hires
+                            text: '0'
+                            font_style: 'H4'
+                            halign: 'center'
+
+<EmployeeListScreen>:
+    FloatLayout:
+        MDTopAppBar:
+            title: 'Employees'
+            elevation: 4
+            pos_hint: {'top': 1}
+        
+        BoxLayout:
+            orientation: 'vertical'
+            pos_hint: {'x': 0, 'top': 0.95}
+            size_hint: 1, 0.95
+            
+            BoxLayout:
+                size_hint_y: None
+                height: dp(60)
+                padding: dp(5)
+                spacing: dp(5)
+                
+                MDTextField:
+                    id: search_field
+                    hint_text: 'Search...'
+                    mode: 'rectangle'
+                    size_hint_x: 0.6
+                
+                MDRaisedButton:
+                    text: 'Search'
+                    size_hint_x: 0.4
+                    on_release: root.search_employees()
+            
+            ScrollView:
+                MDGridLayout:
+                    id: employee_list_container
+                    cols: 1
+                    spacing: dp(10)
+                    padding: dp(10)
+                    size_hint_y: None
+                    height: self.minimum_height
+
+<EmployeeFormScreen>:
+    FloatLayout:
+        MDTopAppBar:
+            title: 'Employee Form'
+            elevation: 4
+            pos_hint: {'top': 1}
+        
+        ScrollView:
+            pos_hint: {'x': 0, 'top': 0.95}
+            size_hint: 1, 0.95
+            
+            GridLayout:
+                cols: 1
+                spacing: dp(10)
+                padding: dp(15)
+                size_hint_y: None
+                height: self.minimum_height
+                
+                MDTextField:
+                    id: full_name
+                    hint_text: 'Full Name'
+                    mode: 'rectangle'
+                    size_hint_y: None
+                    height: dp(50)
+                
+                MDTextField:
+                    id: age
+                    hint_text: 'Age'
+                    input_filter: 'int'
+                    mode: 'rectangle'
+                    size_hint_y: None
+                    height: dp(50)
+                
+                MDTextField:
+                    id: position
+                    hint_text: 'Position'
+                    mode: 'rectangle'
+                    size_hint_y: None
+                    height: dp(50)
+                
+                MDTextField:
+                    id: salary
+                    hint_text: 'Salary'
+                    input_filter: 'float'
+                    mode: 'rectangle'
+                    size_hint_y: None
+                    height: dp(50)
+                
+                MDTextField:
+                    id: department
+                    hint_text: 'Department'
+                    mode: 'rectangle'
+                    size_hint_y: None
+                    height: dp(50)
+                
+                MDTextField:
+                    id: phone
+                    hint_text: 'Phone'
+                    mode: 'rectangle'
+                    size_hint_y: None
+                    height: dp(50)
+                
+                MDTextField:
+                    id: email
+                    hint_text: 'Email'
+                    mode: 'rectangle'
+                    size_hint_y: None
+                    height: dp(50)
+                
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(50)
+                    spacing: dp(10)
+                    
+                    MDRaisedButton:
+                        text: 'Save'
+                        on_release: root.save_employee()
+                    
+                    MDFlatButton:
+                        text: 'Cancel'
+                        on_release: root.cancel()
+
+<EmployeeDetailScreen>:
+    FloatLayout:
+        MDTopAppBar:
+            title: 'Employee Details'
+            elevation: 4
+            pos_hint: {'top': 1}
+        
+        ScrollView:
+            pos_hint: {'x': 0, 'top': 0.95}
+            size_hint: 1, 0.95
+            
+            GridLayout:
+                cols: 1
+                spacing: dp(10)
+                padding: dp(15)
+                size_hint_y: None
+                height: self.minimum_height
+                
+                MDLabel:
+                    id: name_detail
+                    text: 'Name'
+                    font_style: 'H5'
+                    size_hint_y: None
+                    height: dp(40)
+                
+                MDLabel:
+                    id: age_detail
+                    text: 'Age: N/A'
+                    size_hint_y: None
+                    height: dp(30)
+                
+                MDLabel:
+                    id: position_detail
+                    text: 'Position: N/A'
+                    size_hint_y: None
+                    height: dp(30)
+                
+                MDLabel:
+                    id: salary_detail
+                    text: 'Salary: N/A'
+                    size_hint_y: None
+                    height: dp(30)
+                
+                MDLabel:
+                    id: dept_detail
+                    text: 'Department: N/A'
+                    size_hint_y: None
+                    height: dp(30)
+                
+                MDLabel:
+                    id: phone_detail
+                    text: 'Phone: N/A'
+                    size_hint_y: None
+                    height: dp(30)
+                
+                MDLabel:
+                    id: email_detail
+                    text: 'Email: N/A'
+                    size_hint_y: None
+                    height: dp(30)
+                
+                MDLabel:
+                    text: 'Documents'
+                    font_style: 'H6'
+                    size_hint_y: None
+                    height: dp(40)
+                
+                ScrollView:
+                    size_hint_y: None
+                    height: dp(200)
+                    
+                    MDGridLayout:
+                        id: documents_container
+                        cols: 1
+                        spacing: dp(5)
+                        padding: dp(5)
+                        size_hint_y: None
+                        height: self.minimum_height
+                
+                MDRaisedButton:
+                    text: 'Upload Document'
+                    size_hint_y: None
+                    height: dp(50)
+                    on_release: root.upload_document()
+
+<SettingsScreen>:
+    FloatLayout:
+        MDTopAppBar:
+            title: 'Settings'
+            elevation: 4
+            pos_hint: {'top': 1}
+        
+        GridLayout:
+            cols: 1
+            spacing: dp(15)
+            padding: dp(15)
+            pos_hint: {'x': 0, 'top': 0.95}
+            size_hint: 1, 0.95
+            
+            MDCard:
+                size_hint_y: None
+                height: dp(100)
+                padding: dp(15)
+                spacing: dp(10)
+                orientation: 'vertical'
+                
+                MDLabel:
+                    text: 'Excel Operations'
+                    font_style: 'H6'
+                    size_hint_y: None
+                    height: dp(30)
+                
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(50)
+                    spacing: dp(10)
+                    
+                    MDRaisedButton:
+                        text: 'Export to Excel'
+                        on_release: root.export_excel()
+                    
+                    MDRaisedButton:
+                        text: 'Import from Excel'
+                        on_release: root.import_excel()
+            
+            MDCard:
+                size_hint_y: None
+                height: dp(80)
+                padding: dp(15)
+                spacing: dp(10)
+                orientation: 'vertical'
+                
+                MDLabel:
+                    text: 'Database'
+                    font_style: 'H6'
+                    size_hint_y: None
+                    height: dp(30)
+                
+                MDRaisedButton:
+                    text: 'Backup Database'
+                    size_hint_y: None
+                    height: dp(50)
+                    on_release: root.backup_database()

@@ -1,0 +1,65 @@
+{
+  "app": {
+    "name": "Employer Management System",
+    "version": "1.0.0",
+    "author": "Development Team",
+    "description": "Cross-platform HR management system"
+  },
+  "ui": {
+    "theme": "Light",
+    "primary_palette": "Teal",
+    "window_width": 1200,
+    "window_height": 800,
+    "fullscreen": false
+  },
+  "database": {
+    "type": "sqlite3",
+    "auto_backup": true,
+    "backup_interval_days": 7
+  },
+  "features": {
+    "employee_management": true,
+    "document_upload": true,
+    "excel_import_export": true,
+    "database_backup": true,
+    "search_filter": true,
+    "salary_filter": true
+  },
+  "file_upload": {
+    "max_file_size_mb": 50,
+    "allowed_extensions": [".pdf", ".docx", ".xlsx", ".jpg", ".jpeg", ".png", ".gif"],
+    "storage_path": "uploads"
+  },
+  "security": {
+    "password_min_length": 6,
+    "session_timeout_minutes": 30,
+    "enable_two_factor": false
+  },
+  "departments": [
+    "IT",
+    "Design",
+    "Management",
+    "Human Resources",
+    "Marketing",
+    "Finance",
+    "Quality Assurance",
+    "Analytics",
+    "Business",
+    "Operations"
+  ],
+  "positions": [
+    "Senior Developer",
+    "Junior Developer",
+    "UI/UX Designer",
+    "Project Manager",
+    "HR Manager",
+    "Marketing Executive",
+    "Finance Manager",
+    "QA Engineer",
+    "Data Analyst",
+    "Business Analyst",
+    "Operations Manager",
+    "Team Lead",
+    "Intern"
+  ]
+}

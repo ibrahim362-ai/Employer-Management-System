@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium Employer Management System">
+    <title>Employer Management System</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%236366f1'/><path d='M30 60 Q50 40 70 60' stroke='white' stroke-width='8' fill='none' stroke-linecap='round'/></svg>">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon-wrapper">
+                        <i class="ph-bold ph-users-three"></i>
+                    </div>
+                    <span class="logo-text">Nexus<span class="text-primary">HR</span></span>
+                </div>
+                <button id="sidebarToggle" class="icon-btn sidebar-toggle" aria-label="Toggle sidebar">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">MAIN MENU</div>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                            <i class="ph ph-squares-four"></i>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#employees" class="nav-link" data-page="employees">
+                            <i class="ph ph-users"></i>
+                            <span class="nav-text">Employees</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#add-employee" class="nav-link" data-page="add-employee">
+                            <i class="ph ph-user-plus"></i>
+                            <span class="nav-text">Add Employee</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#documents" class="nav-link" data-page="documents">
+                            <i class="ph ph-folder-open"></i>
+                            <span class="nav-text">Documents</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="nav-section-title mt-4">PREFERENCES</div>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#settings" class="nav-link" data-page="settings">
+                            <i class="ph ph-gear"></i>
+                            <span class="nav-text">Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="theme-switch-wrapper">
+                    <i class="ph ph-sun"></i>
+                    <label class="theme-switch" for="themeToggleCheckbox">
+                        <input type="checkbox" id="themeToggleCheckbox" />
+                        <div class="slider round"></div>
+                    </label>
+                    <i class="ph ph-moon"></i>
+                </div>
+                <button id="themeToggle" style="display:none;"></button> <!-- Keep for logic compatibility -->
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <nav class="navbar glass-panel">
+                <div class="navbar-left">
+                    <button id="mobileMenuToggle" class="icon-btn mobile-menu-toggle" aria-label="Toggle menu">
+                        <i class="ph ph-list"></i>
+                    </button>
+                    <h1 class="page-title">Dashboard</h1>
+                </div>
+                <div class="navbar-right">
+                    <div class="search-box">
+                        <i class="ph ph-magnifying-glass search-icon"></i>
+                        <input type="text" id="globalSearch" class="search-input" placeholder="Search anything...">
+                        <div class="search-shortcut">⌘K</div>
+                    </div>
+                    <div class="navbar-actions">
+                        <button id="notificationBtn" class="icon-btn pulse-btn" aria-label="Notifications">
+                            <i class="ph ph-bell"></i>
+                            <span class="badge">3</span>
+                        </button>
+                        <div class="user-profile">
+                            <div class="avatar-wrapper">
+                                <img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff&rounded=true" alt="User" class="user-avatar">
+                                <div class="status-dot"></div>
+                            </div>
+                            <div class="user-info">
+                                <span class="user-name">Admin User</span>
+                                <span class="user-role">HR Manager</span>
+                            </div>
+                            <i class="ph ph-caret-down text-muted"></i>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Page Content -->
+            <div class="page-container">
+                <!-- Dashboard Page -->
+                <section id="dashboard-page" class="page active">
+                    <div class="dashboard-header">
+                        <div>
+                            <h2 class="gradient-text">Welcome back, Admin 👋</h2>
+                            <p>Here is what's happening with your employees today.</p>
+                        </div>
+                        <div class="header-actions">
+                            <button id="quickAddBtn" class="btn btn-primary glass-btn">
+                                <i class="ph ph-plus"></i> New Employee
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon-wrapper blue">
+                                <i class="ph-fill ph-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Total Employees</h3>
+                                <div class="stat-value-row">
+                                    <p class="stat-value" id="totalEmployees">0</p>
+                                    <span class="trend up"><i class="ph-bold ph-trend-up"></i> 12%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon-wrapper purple">
+                                <i class="ph-fill ph-buildings"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Departments</h3>
+                                <div class="stat-value-row">
+                                    <p class="stat-value" id="totalDepartments">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon-wrapper green">
+                                <i class="ph-fill ph-currency-circle-dollar"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Total Payroll</h3>
+                                <div class="stat-value-row">
+                                    <p class="stat-value" id="totalSalary">$0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon-wrapper orange">
+                                <i class="ph-fill ph-chart-line-up"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Avg Salary</h3>
+                                <div class="stat-value-row">
+                                    <p class="stat-value" id="avgSalary">$0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <!-- Recent Employees -->
+                        <div class="dashboard-section glass-panel main-panel">
+                            <div class="section-header">
+                                <h3>Recent Hires</h3>
+                                <a href="#employees" class="link-btn">View All <i class="ph ph-arrow-right"></i></a>
+                            </div>
+                            <div id="recentEmployees" class="employees-list-compact">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Quick Tools -->
+                        <div class="dashboard-section glass-panel side-panel">
+                            <div class="section-header">
+                                <h3>Quick Tools</h3>
+                            </div>
+                            <div class="tools-grid">
+                                <button id="quickImportBtn" class="tool-card">
+                                    <div class="tool-icon"><i class="ph ph-file-xls"></i></div>
+                                    <span>Import Excel</span>
+                                </button>
+                                <button id="quickExportBtn" class="tool-card">
+                                    <div class="tool-icon"><i class="ph ph-export"></i></div>
+                                    <span>Export All</span>
+                                </button>
+                                <button id="quickBackupBtn" class="tool-card">
+                                    <div class="tool-icon"><i class="ph ph-database"></i></div>
+                                    <span>Backup Data</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Employees List Page -->
+                <section id="employees-page" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h2 class="gradient-text">Employee Directory</h2>
+                            <p class="text-muted">Manage and view all team members</p>
+                        </div>
+                        <button id="addEmployeeBtn" class="btn btn-primary glass-btn">
+                            <i class="ph ph-plus"></i> Add Employee
+                        </button>
+                    </div>
+
+                    <!-- Modern Filters Section -->
+                    <div class="filters-section glass-panel modern-filters">
+                        <div class="filters-top">
+                            <div class="filter-group search-group">
+                                <i class="ph ph-magnifying-glass filter-icon"></i>
+                                <input type="text" id="filterName" class="filter-input" placeholder="Search employees...">
+                            </div>
+                            <button id="resetFiltersBtn" class="btn btn-secondary" title="Reset all filters">
+                                <i class="ph ph-arrows-counter-clockwise"></i> Reset
+                            </button>
+                        </div>
+
+                        <div class="filters-bottom">
+                            <div class="filter-group">
+                                <label class="filter-label">Department</label>
+                                <select id="filterDepartment" class="filter-select">
+                                    <option value="">All Departments</option>
+                                </select>
+                                <i class="ph ph-caret-down select-icon"></i>
+                            </div>
+                            <div class="filter-group">
+                                <label class="filter-label">Position</label>
+                                <select id="filterPosition" class="filter-select">
+                                    <option value="">All Positions</option>
+                                </select>
+                                <i class="ph ph-caret-down select-icon"></i>
+                            </div>
+                            <div class="filter-group salary-range">
+                                <label class="filter-label">Salary Range</label>
+                                <div class="range-display">
+                                    <span id="salaryMinDisplay">$0</span>
+                                    <span class="range-separator">-</span>
+                                    <span id="salaryMaxDisplay">$500k</span>
+                                </div>
+                                <div class="range-sliders">
+                                    <input type="range" id="filterSalaryMin" class="filter-range" min="0" max="500000" value="0" step="5000">
+                                    <input type="range" id="filterSalaryMax" class="filter-range" min="0" max="500000" value="500000" step="5000">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- View Toggle & Results -->
+                    <div class="view-actions modern-view-actions">
+                        <div class="results-info">
+                            <span class="results-count">Showing results</span>
+                        </div>
+                        <div class="view-toggle glass-panel">
+                            <button id="gridViewBtn" class="view-btn active" data-view="grid" title="Grid view">
+                                <i class="ph-fill ph-squares-four"></i>
+                            </button>
+                            <button id="tableViewBtn" class="view-btn" data-view="table" title="Table view">
+                                <i class="ph-fill ph-list-dashes"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Employees Container -->
+                    <div id="employeesContainer" class="employees-grid">
+                        <div class="empty-state glass-panel">
+                            <i class="ph-duotone ph-users-three"></i>
+                            <h3>No employees found</h3>
+                            <p>Try adjusting your filters or add a new employee.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Add/Edit Employee Page -->
+                <section id="add-employee-page" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h2 id="formTitle">Import Employees</h2>
+                            <p class="text-muted">Upload an Excel file to add employees to the system</p>
+                        </div>
+                    </div>
+
+                    <div class="bulk-import-container glass-panel">
+                        <div class="import-header">
+                            <h3><i class="ph ph-file-xls"></i> Import Employees from Excel</h3>
+                            <p>Upload an Excel file to import multiple employees at once</p>
+                        </div>
+
+                        <div class="excel-upload-area" id="excelUploadArea">
+                            <i class="ph-duotone ph-file-xls"></i>
+                            <h4>Upload Excel File</h4>
+                            <p>Drag and drop your Excel file here or click to browse</p>
+                            <input type="file" id="excelFileInput" class="file-input" accept=".xlsx,.xls,.csv" style="display: none;">
+                        </div>
+
+                        <div id="excelPreview" class="excel-preview" style="display: none;">
+                            <h4>Preview Data</h4>
+                            <div class="preview-table-wrapper">
+                                <table id="previewTable" class="preview-table">
+                                    <thead></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                            <div class="preview-info">
+                                <p><strong id="rowCount">0</strong> employees ready to import</p>
+                            </div>
+                        </div>
+
+                        <div id="columnMapping" class="column-mapping" style="display: none;">
+                            <h4><i class="ph ph-arrows-left-right"></i> Map Columns</h4>
+                            <p class="text-muted">Select which Excel column corresponds to each employee field</p>
+                            <div class="mapping-grid" id="mappingGrid"></div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="excelCancelBtn" class="btn btn-secondary" onclick="window.location.hash='#employees'">Cancel</button>
+                            <button id="excelImportBtn" class="btn btn-primary glass-btn" style="display: none;">
+                                <i class="ph ph-upload-simple"></i> Import Employees
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Employee Detail Page -->
+                <section id="employee-detail-page" class="page">
+                    <div id="employeeDetailContent" class="employee-detail-wrapper">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Documents Page -->
+                <section id="documents-page" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h2>Documents Library</h2>
+                            <p class="text-muted">Store and manage company files securely.</p>
+                        </div>
+                        <button id="uploadDocBtn" class="btn btn-primary glass-btn">
+                            <i class="ph ph-upload-simple"></i> Upload File
+                        </button>
+                    </div>
+
+                    <div class="documents-section">
+                        <div class="document-upload-area glass-panel" id="documentUploadArea">
+                            <div class="upload-pulse">
+                                <i class="ph-duotone ph-cloud-arrow-up"></i>
+                            </div>
+                            <h3>Click or drag file to this area to upload</h3>
+                            <p class="text-muted">Support for a single or bulk upload. Strictly prohibit from uploading company data or other band files.</p>
+                            <input type="file" id="documentInput" class="file-input" multiple accept=".pdf,.docx,.xlsx,.jpg,.png">
+                        </div>
+
+                        <h3 class="section-title mt-4 mb-2">Uploaded Files</h3>
+                        <div id="documentsContainer" class="documents-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Page -->
+                <section id="settings-page" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h2>Settings</h2>
+                            <p class="text-muted">Manage system preferences and data.</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="settings-card glass-panel">
+                            <div class="settings-icon"><i class="ph-duotone ph-palette"></i></div>
+                            <div class="settings-content">
+                                <h3>Appearance</h3>
+                                <p class="text-muted">Toggle between light and dark mode for the application interface.</p>
+                            </div>
+                            <div class="settings-action">
+                                <label class="theme-switch" for="darkModeToggle">
+                                    <input type="checkbox" id="darkModeToggle" />
+                                    <div class="slider round"></div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-card glass-panel">
+                            <div class="settings-icon"><i class="ph-duotone ph-export"></i></div>
+                            <div class="settings-content">
+                                <h3>Export Data</h3>
+                                <p class="text-muted">Download all employee data as an Excel file for backup or analysis.</p>
+                            </div>
+                            <div class="settings-action">
+                                <button id="exportDataBtn" class="btn btn-secondary"><i class="ph ph-download-simple"></i> Export</button>
+                            </div>
+                        </div>
+
+                        <div class="settings-card glass-panel">
+                            <div class="settings-icon"><i class="ph-duotone ph-download-simple"></i></div>
+                            <div class="settings-content">
+                                <h3>Import Data</h3>
+                                <p class="text-muted">Restore data from a previously generated JSON backup file.</p>
+                            </div>
+                            <div class="settings-action">
+                                <button id="importDataBtn" class="btn btn-secondary"><i class="ph ph-upload-simple"></i> Import</button>
+                                <input type="file" id="importDataInput" class="file-input" accept=".json" style="display: none;">
+                            </div>
+                        </div>
+
+                        <div class="settings-card glass-panel danger-zone">
+                            <div class="settings-icon text-danger"><i class="ph-duotone ph-warning"></i></div>
+                            <div class="settings-content">
+                                <h3>Danger Zone</h3>
+                                <p class="text-muted">Permanently delete all data from local storage. This cannot be undone.</p>
+                            </div>
+                            <div class="settings-action">
+                                <button id="clearDataBtn" class="btn btn-danger"><i class="ph ph-trash"></i> Wipe Data</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-icon warning">
+                <i class="ph-fill ph-warning-circle"></i>
+            </div>
+            <h3 id="confirmTitle">Confirm Action</h3>
+            <p id="confirmMessage" class="text-muted">Are you sure you want to proceed?</p>
+            <div class="modal-actions">
+                <button id="confirmNoBtn" class="btn btn-secondary">Cancel</button>
+                <button id="confirmYesBtn" class="btn btn-danger">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast glass-panel">
+        <i class="ph-fill ph-info"></i>
+        <span class="toast-message">Notification message</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.18.5/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script type="module" src="./main.js"></script>
+</body>
+</html>
